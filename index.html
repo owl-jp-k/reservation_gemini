@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>簡易予約システム</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; }
+        form { margin-bottom: 20px; border: 1px solid #ccc; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>予約フォーム</h1>
+    <form action="/reserve" method="post">
+        名前: <input type="text" name="name" required>
+        日時: <input type="datetime-local" name="date" required>
+        <button type="submit">予約する</button>
+    </form>
+
+    <h2>現在の予約一覧</h2>
+    <table>
+        <tr><th>ID</th><th>お名前</th><th>予約日時</th></tr>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking[0] }}</td>
+            <td>{{ booking[1] }}</td>
+            <td>{{ booking[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
